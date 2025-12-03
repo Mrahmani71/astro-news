@@ -1,6 +1,8 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/base.astro";
+import { t } from "@/lib/i18n/client";
+import { SITE } from "@/lib/config";
 
 const entry = await getEntry("views", "error404");
 
@@ -8,14 +10,25 @@ if (!entry) {
   throw new Error("404 page not found");
 }
 
+if (SITE.locale === "ckb") {
+  entry.data.title = t("view.404.title");
+  entry.data.description = t("view.404.description");
+}
+
 const [HERO] = entry.data.blocks;
+
+if (SITE.locale === "ckb") {
+  HERO.title = t("view.404.hero_title");
+  HERO.description = t("view.404.hero_description");
+  HERO.link_text = t("view.404.return_home");
+}
 ---
 
 <BaseLayout entry={entry}>
   <div class="container flex flex-col items-center justify-center py-20">
     <h1 class="text-4xl">{HERO.title}</h1>
     <p class="mt-2">{HERO.description}</p>
-    <a href={HERO.link_url} class="btn mt-6" aria-label="Return to Homepage"
+    <a href={HERO.link_url} class="btn mt-6" aria-label={HERO.link_text}
       >{HERO.link_text}</a
     >
   </div>

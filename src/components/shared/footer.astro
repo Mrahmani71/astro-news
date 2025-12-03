@@ -2,6 +2,9 @@
 import { NAVIGATION_LINKS, SOCIAL_LINKS, OTHER_LINKS } from "@/lib/config";
 import Hashtag from "@/assets/svgs/hashtag.astro";
 import Icon from "../bases/icon.astro";
+import { t } from "@/lib/i18n/client";
+
+const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "_")}`;
 ---
 
 <footer
@@ -12,9 +15,9 @@ import Icon from "../bases/icon.astro";
       <aside class="flex items-center gap-2">
         <Hashtag />
         <p>
-          <strong class="text-lg">Astro News</strong>
+          <strong class="text-lg">{t("footer.astro_news")}</strong>
           <br />
-          A news website built with <a
+          {t("footer.built_with")} <a
             class="underline"
             href="https://astro.build"
             target="_blank">Astro</a
@@ -24,12 +27,12 @@ import Icon from "../bases/icon.astro";
       <nav
         class="flex flex-col gap-4 lg:flex-row lg:flex-wrap text-base lg:text-sm font-semibold"
       >
-        <a href="/" class="link link-hover">Home</a>
-        <a href="/articles" class="link link-hover">Articles</a>
+        <a href="/" class="link link-hover">{t("nav.home")}</a>
+        <a href="/articles" class="link link-hover">{t("nav.articles")}</a>
         {
           NAVIGATION_LINKS.map(({ href, text, target }) => (
             <a href={href} class="link link-hover" target={target ?? "_self"}>
-              {text}
+              {t(formatNavKey(text))}
             </a>
           ))
         }
@@ -39,7 +42,7 @@ import Icon from "../bases/icon.astro";
     <div class="flex flex-col gap-4">
       <nav>
         <div class="flex gap-4">
-          <p class="font-bold">Social Media:</p>
+          <p class="font-bold">{t("footer.social_media")}</p>
           <ul class="flex flex-wrap gap-4">
             {
               SOCIAL_LINKS.map(({ href, icon, text, target }) => (
@@ -63,7 +66,7 @@ import Icon from "../bases/icon.astro";
         {
           OTHER_LINKS.map(({ href, text, target }) => (
             <a href={href} class="link link-hover" target={target ?? "_self"}>
-              {text}
+              {t(formatNavKey(text))}
             </a>
           ))
         }

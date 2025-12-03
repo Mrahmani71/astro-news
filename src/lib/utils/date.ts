@@ -1,14 +1,23 @@
 import { formatDistanceToNow, parseISO, format } from "date-fns";
+import { ckb } from "date-fns/locale";
+import { SITE } from "../config";
 
 const FORMAT_LONG = "EEEE, MMMM d, yyyy h:mm a zz";
 const FORMAT_SHORT = "MMMM dd, yyyy zz";
 
 const dateCache = new Map<string, Date>();
 
+const getLocale = () => {
+  if (SITE.locale === "ckb") {
+    return ckb;
+  }
+  return undefined;
+};
 
 export const getDateDistance = (date: string) =>
   formatDistanceToNow(parseISO(date), {
     addSuffix: true,
+    locale: getLocale(),
   });
 
 
@@ -41,5 +50,7 @@ export const formatDate = (
   const parsedDate = getParsedDate(dateString);
 
   // Format the date based on the requested format
-  return format(parsedDate, formatType === "short" ? FORMAT_SHORT : FORMAT_LONG);
+  return format(parsedDate, formatType === "short" ? FORMAT_SHORT : FORMAT_LONG, {
+    locale: getLocale(),
+  });
 };

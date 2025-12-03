@@ -1,12 +1,15 @@
 ---
 import { NAVIGATION_LINKS } from "@/lib/config";
 import NavbarItem from "../bases/navbar-item.astro";
+import { t } from "@/lib/i18n/client";
+
+const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "_")}`;
 ---
 
 <nav class="navbar-center hidden lg:flex container">
   <ul class="menu menu-sm menu-horizontal px-1 mx-auto">
-    <NavbarItem item={{ href: "/", text: "Home" }} />
-    <NavbarItem item={{ href: "/articles", text: "Articles" }} />
-    {NAVIGATION_LINKS.map((item) => <NavbarItem item={item} />)}
+    <NavbarItem item={{ href: "/", text: t("nav.home") }} />
+    <NavbarItem item={{ href: "/articles", text: t("nav.articles") }} />
+    {NAVIGATION_LINKS.map((item) => <NavbarItem item={{...item, text: t(formatNavKey(item.text))}} />)}
   </ul>
 </nav>

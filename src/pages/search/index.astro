@@ -2,12 +2,36 @@
 import BaseLayout from "@/layouts/base.astro";
 import "@pagefind/default-ui/css/ui.css";
 import { getEntry } from "astro:content";
+import { t } from "@/lib/i18n/client";
+import { SITE } from "@/lib/config";
 
 const entry = await getEntry("views", "search");
 
 if (!entry) {
   return Astro.redirect("/404");
 }
+
+if (SITE.locale === "ckb") {
+  entry.data.title = t("view.search.title");
+  entry.data.description = t("view.search.description");
+  if (entry.data.blocks && entry.data.blocks[0]) {
+    entry.data.blocks[0].title = t("view.search.header_title");
+  }
+}
+
+const translations = {
+  placeholder: t("search.placeholder"),
+  clear_search: t("search.clear"),
+  load_more: t("search.load_more"),
+  search_label: t("search.search_label"),
+  filters_label: t("search.filters_label"),
+  zero_results: t("search.zero_results"),
+  many_results: t("search.many_results"),
+  one_result: t("search.one_result"),
+  alt_search: t("search.alt_search"),
+  search_suggestion: t("search.search_suggestion"),
+  searching: t("search.searching"),
+};
 ---
 
 <BaseLayout entry={entry}>
@@ -16,7 +40,7 @@ if (!entry) {
 
     <div id="search"></div>
 
-    <script>
+    <script define:vars={{ translations }}>
       const initializePagefind = () => {
         // Remove any existing Pagefind UI elements to avoid duplicates
         const existingSearchUI = document.querySelector(".pagefind-ui");
@@ -33,26 +57,28 @@ if (!entry) {
               showSubResults: true,
               showImages: false,
               autofocus: true,
+              translations: translations
             });
 
             const el = document.querySelector(".pagefind-ui");
             const input =
-              el?.querySelector<HTMLInputElement>(`input[type="text"]`);
+              el?.querySelector(`input[type="text"]`);
             const clearButton = el?.querySelector(".pagefind-ui__search-clear");
             const url = new URL(window.location.href);
             const params = new URLSearchParams(url.search);
             const query = params.get("q");
 
             if (clearButton) {
-              clearButton.textContent = "× Clear";
+              clearButton.textContent = "× " + translations.clear_search;
             }
+
             if (query && input) {
               input.value = query;
               input.dispatchEvent(new Event("input", { bubbles: true }));
             }
 
             input?.addEventListener("input", (e) => {
-              const input = e.target as HTMLInputElement;
+              const input = e.target;
               const url = new URL(window.location.href);
               const params = new URLSearchParams(url.search);
               params.set("q", input.value);
