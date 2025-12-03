@@ -1,13 +1,13 @@
 import type { Link } from "../types";
 
 export const SITE = {
-  title: "Astro News",
-  description: "A news website built with Astro",
-  author: "Mohammad Rahmani",
-  url: "https://astro-news-six.vercel.app",
+  title: "تیرێژ",
+  description: "ماڵپەڕێکی هەواڵی دروستکراو بە Astro",
+  author: "محەمەد عەبدولقادر",
+  url: "http://localhost:4321/",
   github: "https://github.com/Mrahmani71/astro-news",
-  locale: "en-US",
-  dir: "ltr",
+  locale: "ckb",
+  dir: "rtl",
   charset: "UTF-8",
   basePath: "/",
   postsPerPage: 4,
