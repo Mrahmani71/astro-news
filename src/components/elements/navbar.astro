@@ -8,8 +8,8 @@ const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "
 
 <nav class="navbar-center hidden lg:flex container">
   <ul class="menu menu-sm menu-horizontal px-1 mx-auto">
-    <NavbarItem item={{ href: "/", text: t("nav.home") }} />
-    <NavbarItem item={{ href: "/articles", text: t("nav.articles") }} />
-    {NAVIGATION_LINKS.map((item) => <NavbarItem item={{...item, text: t(formatNavKey(item.text))}} />)}
+    <NavbarItem item={{ href: "/", text: t("nav.home"), id: "home" }} />
+    <NavbarItem item={{ href: "/articles", text: t("nav.articles"), id: "articles" }} />
+    {NAVIGATION_LINKS.map((item) => <NavbarItem item={{...item, text: t(formatNavKey(item.text)), id: item.text.toLowerCase()}} />)}
   </ul>
 </nav>

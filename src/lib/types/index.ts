@@ -13,6 +13,7 @@ export type Link = {
   text: string;
   icon?: string;
   target?: "_blank" | "_self";
+  id?: string;
 };
 
 type Author = {
