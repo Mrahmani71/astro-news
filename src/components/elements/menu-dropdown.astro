@@ -1,6 +1,9 @@
 ---
 import Menu from "@/assets/svgs/menu.astro";
 import { NAVIGATION_LINKS, OTHER_LINKS } from "@/lib/config";
+import { t } from "@/lib/i18n/client";
+
+const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "_")}`;
 ---
 
 <div class="dropdown">
@@ -17,8 +20,8 @@ import { NAVIGATION_LINKS, OTHER_LINKS } from "@/lib/config";
     tabindex="0"
     class="menu dropdown-content z-50 bg-base-100 rounded-box w-56 shadow"
   >
-    <li><a href="/" aria-label="Homepage">Home</a></li>
-    <li><a href="/articles" aria-label="Articles Page">Articles</a></li>
+    <li><a href="/" aria-label="Homepage">{t("nav.home")}</a></li>
+    <li><a href="/articles" aria-label="Articles Page">{t("nav.articles")}</a></li>
 
     <li>
       <details>
@@ -28,7 +31,7 @@ import { NAVIGATION_LINKS, OTHER_LINKS } from "@/lib/config";
             NAVIGATION_LINKS.map(({ href, text, target }) => (
               <li>
                 <a href={href} target={target ?? "_self"} aria-label={text}>
-                  {text}
+                  {t(formatNavKey(text))}
                 </a>
               </li>
             ))
@@ -39,13 +42,13 @@ import { NAVIGATION_LINKS, OTHER_LINKS } from "@/lib/config";
 
     <li>
       <details>
-        <summary>Other Pages</summary>
+        <summary>{t("nav.other_pages")}</summary>
         <ul>
           {
             OTHER_LINKS.map(({ href, text, target }) => (
               <li>
                 <a href={href} target={target ?? "_self"} aria-label={text}>
-                  {text}
+                  {t(formatNavKey(text))}
                 </a>
               </li>
             ))
