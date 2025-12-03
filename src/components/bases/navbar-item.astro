@@ -9,14 +9,16 @@ const { item } = Astro.props;
 
 function isActive(item: Link, currentPath: string) {
   const segment = currentPath.split("/")[2];
+  const identifier = item.id || item.text.toLowerCase();
+
   return (
-    (item.text === "Home" && currentPath === "/") ||
-    (item.text === "Articles" &&
+    (identifier === "home" && currentPath === "/") ||
+    (identifier === "articles" &&
       segment !== undefined &&
       !Number.isNaN(Number(segment)) &&
       Number(segment) >= 1) ||
-    (item.text !== "Articles" &&
-      currentPath.split("/").includes(item.text.toLocaleLowerCase()))
+    (identifier !== "articles" &&
+      currentPath.split("/").includes(identifier))
   );
 }
 
