@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
@@ -24,6 +25,20 @@
   }
   html {
     @apply h-full text-[16px];
+  }
+
+  /* Swap font family based on text direction */
+  html[dir="rtl"] {
+    /* Use Vazirmatn for both sans and serif in RTL */
+    --font-sans: "Vazirmatn", system-ui, sans-serif;
+    --font-serif: "Vazirmatn", system-ui, serif;
+  }
+
+  html[dir="ltr"] {
+    --font-sans: "Source Sans Pro", ui-sans-serif, system-ui, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, Cambria,
+      "Times New Roman", Times, serif;
   }
 
   @media (min-width: 1024px) {
