@@ -15,6 +15,7 @@
     "@astrojs/rss": "latest",
     "@astrojs/sitemap": "latest",
     "@fontsource-variable/source-serif-4": "latest",
+    "@fontsource-variable/vazirmatn": "latest",
     "@fontsource/source-sans-pro": "latest",
     "@keystatic/astro": "latest",
     "@keystatic/core": "latest",
