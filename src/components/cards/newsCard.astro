@@ -4,13 +4,15 @@ import Divider from "../bases/divider.astro";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { categoriesHandler } from "@/lib/handlers/categories";
+import { getDateDistance } from "@/lib/utils/date";
 
 type Props = {
   article: CollectionEntry<"articles">;
   index: number;
+  showDate?: boolean;
 };
 
-const { article, index } = Astro.props;
+const { article, index, showDate = false } = Astro.props;
 
 const { remarkPluginFrontmatter } = await render(article);
 const category = categoriesHandler.oneCategory(article.data.category.id);
@@ -47,9 +49,13 @@ const category = categoriesHandler.oneCategory(article.data.category.id);
         >{category.data.title}</span
       >
       <Divider />
-      <span class="text-xs text-base-content/80"
-        >{remarkPluginFrontmatter.minutesRead}</span
-      >
+      <span class="text-xs text-base-content/80">
+        {
+          showDate
+            ? getDateDistance(remarkPluginFrontmatter.lastModified)
+            : remarkPluginFrontmatter.minutesRead
+        }
+      </span>
     </div>
   </div>
 </article>

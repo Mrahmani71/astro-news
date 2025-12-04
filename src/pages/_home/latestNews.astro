@@ -17,7 +17,9 @@ const articles = articlesHandler.allArticles();
     {
       articles
         .slice(0, 6)
-        .map((article, index) => <NewsCard article={article} index={index} />)
+        .map((article, index) => (
+          <NewsCard article={article} index={index} showDate={true} />
+        ))
     }
   </div>
 </section>
