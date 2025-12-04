@@ -2,6 +2,7 @@
 import NewsCard from "@/components/cards/newsCard.astro";
 import HeaderSection from "./headerSection.astro";
 import { articlesHandler } from "@/lib/handlers/articles";
+import { t } from "@/lib/i18n/client";
 
 const articles = articlesHandler.allArticles();
 ---
@@ -9,7 +10,7 @@ const articles = articlesHandler.allArticles();
 <section class="container pt-12 pb-0 space-y-4" data-pagefind-ignore="all">
   <HeaderSection
     title="Latest News"
-    link_title="View all"
+    link_title={t("nav.view_all")}
     link_url="/articles"
   />
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 gap-y-6 md:grid-rows-2">
