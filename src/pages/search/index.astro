@@ -62,8 +62,8 @@ const translations = {
           // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
           // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
           // unless using an import map or handled by Vite/Astro.
-          // In <script> `import(...)` might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
-          // Since we include <script src="/pagefind/pagefind-ui.js">, we should rely on that.
+          // In script tags, dynamic import might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
+          // Since we include script src="/pagefind/pagefind-ui.js", we should rely on that.
           console.error("PagefindUI not found on window");
         }
       };
