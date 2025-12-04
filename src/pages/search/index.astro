@@ -36,86 +36,10 @@ const translations = {
 
 <BaseLayout entry={entry}>
   <div class="container py-4">
-    <div id="search"></div>
+    <div id="search" data-translations={JSON.stringify(translations)}></div>
 
-    <script define:vars={{ translations }}>
-      const initializePagefind = () => {
-        // Remove any existing Pagefind UI elements to avoid duplicates
-        const existingSearchUI = document.querySelector(".pagefind-ui");
-        if (existingSearchUI) {
-          existingSearchUI.remove();
-        }
-
-        const init = () => {
-          // Double check to prevent multiple initializations
-          if (document.querySelector(".pagefind-ui")) return;
-
-          new window.PagefindUI({
-            element: "#search",
-            showSubResults: true,
-            showImages: false,
-            autofocus: true,
-            translations: translations,
-          });
-          setupListeners();
-        };
-
-        // If PagefindUI is already available, init immediately
-        if (window.PagefindUI) {
-          init();
-          return;
-        }
-
-        // Dynamically load the script if it's missing or failed to load
-        const scriptSrc = "/pagefind/pagefind-ui.js";
-        let script = document.querySelector(`script[src="${scriptSrc}"]`);
-
-        if (!script) {
-          script = document.createElement("script");
-          script.src = scriptSrc;
-          script.async = true;
-          document.body.appendChild(script);
-
-          script.onload = () => {
-            if (window.PagefindUI) init();
-          };
-
-          script.onerror = () => {
-             console.error("Failed to load Pagefind UI script");
-          };
-        }
-
-        // Poll as a fallback (e.g., if script is already loading but not finished)
-        let attempts = 0;
-        const maxAttempts = 100; // 10 seconds total
-
-        const checkAndInit = () => {
-          if (window.PagefindUI) {
-            init();
-            return;
-          }
-
-          attempts++;
-          if (attempts < maxAttempts) {
-            setTimeout(checkAndInit, 100);
-          } else {
-            // Fallback error message
-            const searchDiv = document.getElementById("search");
-            // Only show error if UI isn't there
-            if (searchDiv && !document.querySelector(".pagefind-ui")) {
-              searchDiv.innerHTML = `
-                <div style="padding: 2rem; text-align: center; background: #f3f4f6; border-radius: 8px; margin: 2rem 0;">
-                  <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #374151;">Search Not Available</h2>
-                  <p style="color: #6b7280; margin-bottom: 0.5rem;">Could not load search index.</p>
-                </div>
-              `;
-            }
-            console.error("PagefindUI not found on window after polling");
-          }
-        };
-
-        checkAndInit();
-      };
+    <script>
+      import { PagefindUI } from "@pagefind/default-ui";
 
       const setupListeners = () => {
         // Delay attaching listeners to ensure DOM is ready
@@ -150,7 +74,23 @@ const translations = {
       };
 
       document.addEventListener("astro:page-load", () => {
-        initializePagefind();
+        const searchDiv = document.getElementById("search");
+        if (searchDiv) {
+          const existingUI = document.querySelector(".pagefind-ui");
+          if (existingUI) {
+             existingUI.remove();
+          }
+
+          const translations = JSON.parse(searchDiv.dataset.translations || "{}");
+          new PagefindUI({
+            element: "#search",
+            showSubResults: true,
+            showImages: false,
+            autofocus: true,
+            translations: translations,
+          });
+          setupListeners();
+        }
       });
     </script>
   </div>
