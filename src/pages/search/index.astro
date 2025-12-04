@@ -36,7 +36,11 @@ const translations = {
 
 <BaseLayout entry={entry}>
   <div class="container py-4">
-    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script
+      is:inline
+      src="/pagefind/pagefind-ui.js"
+      onload="window.pagefindLoaded = true"
+      onerror="window.pagefindLoaded = false"></script>
 
     <div id="search"></div>
 
@@ -48,24 +52,42 @@ const translations = {
           existingSearchUI.remove();
         }
 
-        // Use the global PagefindUI class if available (loaded from /pagefind/pagefind-ui.js)
-        if (window.PagefindUI) {
-          new window.PagefindUI({
-            element: "#search",
-            showSubResults: true,
-            showImages: false,
-            autofocus: true,
-            translations: translations,
-          });
-          setupListeners();
-        } else {
-          // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
-          // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
-          // unless using an import map or handled by Vite/Astro.
-          // In script tags, dynamic import might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
-          // Since we include script src="/pagefind/pagefind-ui.js", we should rely on that.
-          console.error("PagefindUI not found on window");
-        }
+        // Wait a bit to check if Pagefind loaded
+        setTimeout(() => {
+          // Check if Pagefind script loaded successfully
+          if (!window.PagefindUI) {
+            const searchDiv = document.getElementById("search");
+            if (searchDiv) {
+              searchDiv.innerHTML = `
+                <div style="padding: 2rem; text-align: center; background: #f3f4f6; border-radius: 8px; margin: 2rem 0;">
+                  <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #374151;">Search Not Available in Dev Mode</h2>
+                  <p style="color: #6b7280; margin-bottom: 0.5rem;">The search index is only generated during the build process.</p>
+                  <p style="color: #6b7280;">Run <code style="background: #e5e7eb; padding: 0.25rem 0.5rem; border-radius: 4px;">bun run build && bun run preview</code> to test search functionality.</p>
+                </div>
+              `;
+            }
+            return;
+          }
+
+          // Use the global PagefindUI class if available (loaded from /pagefind/pagefind-ui.js)
+          if (window.PagefindUI) {
+            new window.PagefindUI({
+              element: "#search",
+              showSubResults: true,
+              showImages: false,
+              autofocus: true,
+              translations: translations,
+            });
+            setupListeners();
+          } else {
+            // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
+            // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
+            // unless using an import map or handled by Vite/Astro.
+            // In script tags, dynamic import might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
+            // Since we include script src="/pagefind/pagefind-ui.js", we should rely on that.
+            console.error("PagefindUI not found on window");
+          }
+        }, 100);
       };
 
       const setupListeners = () => {
