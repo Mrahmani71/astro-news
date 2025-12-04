@@ -1,7 +1,7 @@
 export const ckb = {
   // Navigation
   "nav.home": "سەرەکی",
-  "nav.articles": "بابەتەکان",
+  "nav.articles": "وتارەکان",
   "nav.technology": "تەکنەلۆژیا",
   "nav.programming": "بەرنامەسازی",
   "nav.lifestyle": "شێوازی ژیان",
@@ -30,7 +30,7 @@ export const ckb = {
   // Search
   "search.label": "گەڕان",
   "search.placeholder": "گەڕان...",
-  "search.clear": "پاککردنەوە",
+  "search.clear": "سڕینەوە",
   "search.load_more": "زیاتر باربکە",
   "search.search_label": "لە ئەم ماڵپەڕە بگەڕێ",
   "search.filters_label": "فیلتەرەکان",
