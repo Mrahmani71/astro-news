@@ -21,7 +21,9 @@ const category = categoriesHandler.oneCategory(article.data.category.id);
   class:list={[
     "group py-2 flex items-stretch gap-2 group relative isolate",
     isFirst ? "pt-0" : "pt-2",
-    isLast ? "border-b-0 pb-0" : "border-b border-base-300",
+    isLast
+      ? "border-b-0 pb-0"
+      : "border-b border-primary-content/80 dark:border-primary-content/20",
   ]}
 >
   <div class="flex flex-col flex-1">
