@@ -19,16 +19,12 @@ import { t } from "@/lib/i18n/client";
   </div>
   <div class="navbar-end">
     <ThemeController />
-    <a class="btn btn-ghost btn-circle" href="/search" aria-label={t("search.label")}>
-      <Search01 />
-    </a>
     <a
       class="btn btn-ghost btn-circle"
-      href={SITE.github}
-      target="_blank"
-      aria-label="GitHub"
+      href="/search"
+      aria-label={t("search.label")}
     >
-      <Github />
+      <Search01 />
     </a>
   </div>
 </div>
