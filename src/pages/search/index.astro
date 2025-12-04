@@ -62,7 +62,7 @@ const translations = {
           // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
           // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
           // unless using an import map or handled by Vite/Astro.
-          // In <script>, `import(...)` might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
+          // In <script> `import(...)` might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
           // Since we include <script src="/pagefind/pagefind-ui.js">, we should rely on that.
           console.error("PagefindUI not found on window");
         }
@@ -136,7 +136,8 @@ const translations = {
   .pagefind-ui__search-clear.svelte-e9gkc3 {
     background: rgba(229, 231, 235, 0.493);
     top: calc(9px * var(--pagefind-ui-scale));
-    right: calc(10px * var(--pagefind-ui-scale));
+    left: calc(10px * var(--pagefind-ui-scale));
+    right: auto;
     height: calc(46px * var(--pagefind-ui-scale));
     border: none;
     color: #6b7280;
