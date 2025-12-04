@@ -13,7 +13,9 @@ const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "
     class="btn btn-ghost btn-circle"
     aria-label="Menu"
   >
-    <Menu />
+    <span class="transform scale-x-[-1]">
+      <Menu />
+    </span>
   </button>
 
   <ul
