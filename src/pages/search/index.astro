@@ -52,10 +52,27 @@ const translations = {
           existingSearchUI.remove();
         }
 
-        // Wait a bit to check if Pagefind loaded
-        setTimeout(() => {
-          // Check if Pagefind script loaded successfully
-          if (!window.PagefindUI) {
+        let attempts = 0;
+        const maxAttempts = 50; // 5 seconds total
+
+        const checkAndInit = () => {
+          if (window.PagefindUI) {
+            new window.PagefindUI({
+              element: "#search",
+              showSubResults: true,
+              showImages: false,
+              autofocus: true,
+              translations: translations,
+            });
+            setupListeners();
+            return;
+          }
+
+          attempts++;
+          if (attempts < maxAttempts) {
+            setTimeout(checkAndInit, 100);
+          } else {
+            // Check if Pagefind script loaded successfully
             const searchDiv = document.getElementById("search");
             if (searchDiv) {
               searchDiv.innerHTML = `
@@ -66,28 +83,11 @@ const translations = {
                 </div>
               `;
             }
-            return;
+            console.error("PagefindUI not found on window after polling");
           }
+        };
 
-          // Use the global PagefindUI class if available (loaded from /pagefind/pagefind-ui.js)
-          if (window.PagefindUI) {
-            new window.PagefindUI({
-              element: "#search",
-              showSubResults: true,
-              showImages: false,
-              autofocus: true,
-              translations: translations,
-            });
-            setupListeners();
-          } else {
-            // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
-            // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
-            // unless using an import map or handled by Vite/Astro.
-            // In script tags, dynamic import might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
-            // Since we include script src="/pagefind/pagefind-ui.js", we should rely on that.
-            console.error("PagefindUI not found on window");
-          }
-        }, 100);
+        checkAndInit();
       };
 
       const setupListeners = () => {
@@ -168,5 +168,12 @@ const translations = {
     cursor: pointer;
     padding: 0.75rem 1rem;
     transition: background 0.2s ease;
+  }
+
+  /* Fix nested result arrow for RTL */
+  .pagefind-ui__result-nested .pagefind-ui__result-link::before {
+    right: auto !important;
+    left: calc(100% + 0.1em) !important;
+    transform: scaleX(-1);
   }
 </style>
