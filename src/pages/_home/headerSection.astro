@@ -1,5 +1,5 @@
 ---
-import ArrowRight02 from "@/assets/svgs/arrow-right-02.astro";
+import ArrowLeft02 from "@/assets/svgs/arrow-left-02.astro";
 
 type Props = {
   title: string;
@@ -19,7 +19,7 @@ const { title, link_title, link_url } = Astro.props;
     <span class="group-hover:text-primary transition-all">{link_title}</span>
     <span
       class="group-hover:translate-x-0.5 transition-all group-hover:text-primary"
-      ><ArrowRight02 /></span
+      ><ArrowLeft02 /></span
     >
   </a>
 </div>
