@@ -50,54 +50,54 @@ const translations = {
 
         // Use the global PagefindUI class if available (loaded from /pagefind/pagefind-ui.js)
         if (window.PagefindUI) {
-            new window.PagefindUI({
-              element: "#search",
-              showSubResults: true,
-              showImages: false,
-              autofocus: true,
-              translations: translations
-            });
-            setupListeners();
+          new window.PagefindUI({
+            element: "#search",
+            showSubResults: true,
+            showImages: false,
+            autofocus: true,
+            translations: translations,
+          });
+          setupListeners();
         } else {
-            // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
-            // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
-            // unless using an import map or handled by Vite/Astro.
-            // In <script>, `import(...)` might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
-            // Since we include <script src="/pagefind/pagefind-ui.js">, we should rely on that.
-            console.error("PagefindUI not found on window");
+          // Fallback to dynamic import if needed, though typically /pagefind/pagefind-ui.js defines window.PagefindUI
+          // The previous code used dynamic import which failed in browser because bare module import isn't supported in vanilla script
+          // unless using an import map or handled by Vite/Astro.
+          // In <script>, `import(...)` might work if Astro processes it, but here it failed with "Failed to resolve module specifier".
+          // Since we includde <script src="/pagefind/pagefind-ui.js">, we should rely on that.
+          console.error("PagefindUI not found on window");
         }
       };
 
       const setupListeners = () => {
-            // Delay attaching listeners to ensure DOM is ready
-            setTimeout(() => {
-                const el = document.querySelector(".pagefind-ui");
-                const input = el?.querySelector(`input[type="text"]`);
-                const clearButton = el?.querySelector(".pagefind-ui__search-clear");
-                const url = new URL(window.location.href);
-                const params = new URLSearchParams(url.search);
-                const query = params.get("q");
+        // Delay attaching listeners to ensure DOM is ready
+        setTimeout(() => {
+          const el = document.querySelector(".pagefind-ui");
+          const input = el?.querySelector(`input[type="text"]`);
+          const clearButton = el?.querySelector(".pagefind-ui__search-clear");
+          const url = new URL(window.location.href);
+          const params = new URLSearchParams(url.search);
+          const query = params.get("q");
 
-                if (query && input) {
-                  input.value = query;
-                  input.dispatchEvent(new Event("input", { bubbles: true }));
-                }
+          if (query && input) {
+            input.value = query;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+          }
 
-                input?.addEventListener("input", (e) => {
-                  const input = e.target;
-                  const url = new URL(window.location.href);
-                  const params = new URLSearchParams(url.search);
-                  params.set("q", input.value);
-                  window.history.replaceState({}, "", `${url.pathname}?${params}`);
-                });
+          input?.addEventListener("input", (e) => {
+            const input = e.target;
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+            params.set("q", input.value);
+            window.history.replaceState({}, "", `${url.pathname}?${params}`);
+          });
 
-                clearButton?.addEventListener("click", () => {
-                  const url = new URL(window.location.href);
-                  const params = new URLSearchParams(url.search);
-                  params.delete("q");
-                  window.history.replaceState({}, "", `${url.pathname}`);
-                });
-            }, 0);
+          clearButton?.addEventListener("click", () => {
+            const url = new URL(window.location.href);
+            const params = new URLSearchParams(url.search);
+            params.delete("q");
+            window.history.replaceState({}, "", `${url.pathname}`);
+          });
+        }, 0);
       };
 
       document.addEventListener("astro:page-load", () => {
