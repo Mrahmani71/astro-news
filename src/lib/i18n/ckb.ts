@@ -9,6 +9,7 @@ export const ckb = {
   "nav.health": "تەندروستی",
   "nav.finance": "دارایی",
   "nav.about_us": "دەربارەی ئێمە",
+  "nav.categories": "پۆلەکان",
   "nav.authors": "نووسەرەکان",
   "nav.contact": "پەیوەندی",
   "nav.privacy": "تایبەتمەندی",
@@ -17,6 +18,7 @@ export const ckb = {
   "nav.rss": "RSS",
   "nav.sitemap": "نەخشەی ماڵپەڕ",
   "nav.other_pages": "پەڕەکانی تر",
+  "nav.view_all": "هەمووی ببینە",
 
   // Footer
   "footer.astro_news": "تیرێژ",

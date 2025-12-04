@@ -13,6 +13,7 @@ const en = {
   "nav.health": "Health",
   "nav.finance": "Finance",
   "nav.about_us": "About us",
+  "nav.categories": "Categories",
   "nav.authors": "Authors",
   "nav.contact": "Contact",
   "nav.privacy": "Privacy",
@@ -21,6 +22,7 @@ const en = {
   "nav.rss": "RSS",
   "nav.sitemap": "Sitemap",
   "nav.other_pages": "Other Pages",
+  "nav.view_all": "View all",
 
   // Footer
   "footer.astro_news": "Astro News",
