@@ -3,7 +3,8 @@ import Menu from "@/assets/svgs/menu.astro";
 import { NAVIGATION_LINKS, OTHER_LINKS } from "@/lib/config";
 import { t } from "@/lib/i18n/client";
 
-const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "_")}`;
+const formatNavKey = (text: string) =>
+  `nav.${text.toLowerCase().replace(/ /g, "_")}`;
 ---
 
 <div class="dropdown">
@@ -13,7 +14,9 @@ const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "
     class="btn btn-ghost btn-circle"
     aria-label="Menu"
   >
-    <Menu />
+    <span class="transform scale-x-[-1]">
+      <Menu />
+    </span>
   </button>
 
   <ul
@@ -21,7 +24,9 @@ const formatNavKey = (text: string) => `nav.${text.toLowerCase().replace(/ /g, "
     class="menu dropdown-content z-50 bg-base-100 rounded-box w-56 shadow"
   >
     <li><a href="/" aria-label="Homepage">{t("nav.home")}</a></li>
-    <li><a href="/articles" aria-label="Articles Page">{t("nav.articles")}</a></li>
+    <li>
+      <a href="/articles" aria-label="Articles Page">{t("nav.articles")}</a>
+    </li>
 
     <li>
       <details>
